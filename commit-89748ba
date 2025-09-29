@@ -1,0 +1,149 @@
+From 89748ba609476373a68df97775092d8a1e29fc2c Mon Sep 17 00:00:00 2001
+From: sillinous <sillinous@users.noreply.github.com>
+Date: Sun, 28 Sep 2025 21:29:59 -0500
+Subject: Add API and agent test coverage
+
+
+diff --git a/tests/conftest.py b/tests/conftest.py
+new file mode 100644
+index 0000000..a8226ef
+--- /dev/null
++++ b/tests/conftest.py
+@@ -0,0 +1,31 @@
++﻿import os
++import shutil
++from pathlib import Path
++
++import pytest
++
++
++def _sqlite_url(db_path: Path) -> str:
++    return f"sqlite:///{db_path.as_posix()}"
++
++
++@pytest.fixture(scope="session")
++def temp_db_path(tmp_path_factory: pytest.TempPathFactory) -> Path:
++    src = Path("data/bee_research_insights.sqlite")
++    if not src.exists():
++        raise RuntimeError("Seed database not found; run scripts/build_database.py first")
++    tmp_dir = tmp_path_factory.mktemp("db")
++    target = tmp_dir / "bee_research_insights.sqlite"
++    shutil.copy(src, target)
++    return target
++
++
++@pytest.fixture(autouse=True)
++def configure_settings(monkeypatch: pytest.MonkeyPatch, temp_db_path: Path):
++    monkeypatch.setenv("APP_DATABASE_URL", _sqlite_url(temp_db_path))
++    monkeypatch.setenv("APP_ENV", "test")
++    from app.core.config import get_settings
++
++    get_settings.cache_clear()
++    yield
++    get_settings.cache_clear()
+diff --git a/tests/test_agents.py b/tests/test_agents.py
+new file mode 100644
+index 0000000..1a5c73d
+--- /dev/null
++++ b/tests/test_agents.py
+@@ -0,0 +1,46 @@
++from textwrap import dedent
++
++from app.db.init_db import init_db
++from app.db.session import SessionLocal
++from app.models import catalog
++from app.services.agent_orchestrator import AgentOrchestrator
++
++
++def test_agent_discovers_new_markdown_link(configure_settings, tmp_path, monkeypatch):
++    init_db()
++    markdown_path = tmp_path / "test.md"
++    markdown_path.write_text("Check https://example.com/bee-news for updates", encoding="utf-8")
++
++    config_path = tmp_path / "scout.yaml"
++    config_path.write_text(
++        dedent(
++            f"""
++            jobs:
++              - name: test-markdown
++                type: markdown
++                agent: test-agent
++                schedule_minutes: 5
++                params:
++                  path: {markdown_path.as_posix()}
++                  topic: trials
++            """
++        ),
++        encoding="utf-8",
++    )
++
++    monkeypatch.setenv("APP_SCOUT_CONFIG_PATH", str(config_path))
++    from app.core.config import get_settings
++
++    get_settings.cache_clear()
++    orchestrator = AgentOrchestrator()
++    assert orchestrator.job_exists("test-markdown")
++    orchestrator.enqueue_manual_run("test-markdown")
++
++    with SessionLocal() as session:
++        finding = (
++            session.query(catalog.ScoutFinding)
++            .filter_by(source_url="https://example.com/bee-news")
++            .one_or_none()
++        )
++        assert finding is not None
++        assert finding.status == "pending"
+diff --git a/tests/test_api.py b/tests/test_api.py
+new file mode 100644
+index 0000000..fb7a996
+--- /dev/null
++++ b/tests/test_api.py
+@@ -0,0 +1,48 @@
++from fastapi.testclient import TestClient
++
++from app.db.init_db import init_db
++
++
++def test_list_questions_returns_data(configure_settings):
++    from app.main import app
++
++    init_db()
++    client = TestClient(app)
++    response = client.get("/api/v1/questions/?limit=3")
++    assert response.status_code == 200
++    payload = response.json()
++    assert isinstance(payload, list)
++    assert len(payload) <= 3
++    assert {"id", "slug", "question", "summary"}.issubset(payload[0].keys())
++
++
++def test_question_detail_and_annotation_update(configure_settings):
++    from app.main import app
++    from app.db.session import SessionLocal
++    from app.models import catalog
++
++    init_db()
++    client = TestClient(app)
++    response = client.get("/api/v1/questions/1")
++    assert response.status_code == 200
++    detail = response.json()
++    assert detail["id"] == 1
++    assert "sections" in detail
++
++    patch = {
++        "review_status": "in_review",
++        "tags": ["priority"],
++        "notes": "Needs SME validation",
++    }
++    response = client.patch("/api/v1/questions/1/annotation", json=patch)
++    assert response.status_code == 200
++    annotation = response.json()
++    assert annotation["review_status"] == "in_review"
++    assert annotation["tags"] == ["priority"]
++
++    with SessionLocal() as session:
++        question = session.get(catalog.Question, 1)
++        assert question is not None
++        assert question.annotation is not None
++        assert question.annotation.review_status == "in_review"
++        assert question.annotation.tags == ["priority"]
