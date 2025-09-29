@@ -1,0 +1,267 @@
+{
+  "sources": [
+    {
+      "id": 1,
+      "label": "frontiersin+6",
+      "url": "https://www.frontiersin.org/journals/bee-science/articles/10.3389/frbee.2023.1118292/full"
+    },
+    {
+      "id": 2,
+      "label": "pollinator+2",
+      "url": "https://www.pollinator.org/threats"
+    },
+    {
+      "id": 3,
+      "label": "ars.usda+2",
+      "url": "https://www.ars.usda.gov/news-events/news/research-news/2025/usda-researchers-find-viruses-from-miticide-resistant-parasitic-mites-are-cause-of-recent-honey-bee-colony-collapses/"
+    },
+    {
+      "id": 4,
+      "label": "apimondia+2",
+      "url": "https://www.apimondia.org/latest/what-challenges-do-bees-face"
+    },
+    {
+      "id": 5,
+      "label": "pmc.ncbi.nlm.nih+3",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7712510/"
+    },
+    {
+      "id": 6,
+      "label": "reading+2",
+      "url": "https://www.reading.ac.uk/news/2025/Research-News/Bee-wild-report-bees-facing-new-threats-putting-our-survival-and-theirs-at-risk"
+    },
+    {
+      "id": 7,
+      "label": "pmc.ncbi.nlm.nih+1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10035043/"
+    },
+    {
+      "id": 8,
+      "label": "sciencedirect+1",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0006320723002744"
+    },
+    {
+      "id": 9,
+      "label": "science+1",
+      "url": "https://www.science.org/content/article/scientists-identify-culprit-behind-biggest-ever-u-s-honeybee-die"
+    },
+    {
+      "id": 10,
+      "label": "purdue+1",
+      "url": "https://ag.purdue.edu/department/extension/ppp/resources/ppp-publications/ppp-116-pol-9.html"
+    },
+    {
+      "id": 11,
+      "label": "usda+3",
+      "url": "https://www.usda.gov/sites/default/files/documents/ReportHoneyBeeHealth.pdf"
+    },
+    {
+      "id": 12,
+      "label": "nimss+1",
+      "url": "https://nimss.org/projects/view/mrp/outline/19077"
+    },
+    {
+      "id": 13,
+      "label": "honeybeehealthcoalition",
+      "url": "https://honeybeehealthcoalition.org/honey-bee-health-coalition-urges-usda-to-support-research-and-transparency-amid-catastrophic-colony-losses/"
+    },
+    {
+      "id": 14,
+      "label": "pmc.ncbi.nlm.nih+1",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5322407/"
+    },
+    {
+      "id": 15,
+      "label": "sciencedirect+2",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0045653521024206"
+    },
+    {
+      "id": 16,
+      "label": "sciencedirect+1",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0167779925002136"
+    }
+  ],
+  "questions": [
+    {
+      "slug": "bee-research-challenges",
+      "question": "What are the most challenging bee researcher scientists see with the overall field?",
+      "summary": "Bee researchers face several major challenges in the field, most notably the complex combination of biotic and abiotic stressors causing severe declines in both managed honey bees and wild bee species. These challenges include parasitic mite infestations (especially Varroa destructor), emerging viral and bacterial diseases, pesticide resistance, poor nutrition and habitat loss, and growing effects of climate and environmental change.[frontiersin+6] Bee researchers universally note these are interconnected problems, requiring multi-disciplinary, global collaboration to secure pollinator populations for future agriculture and ecosystems.[pollinator+2]",
+      "summary_sources": [
+        1,
+        2
+      ],
+      "sections": [
+        {
+          "title": "Varroa Mites and Viral Diseases",
+          "summary": "The single most formidable obstacle for bee scientists is the parasitic mite Varroa destructor, which transmits potent viruses like Deformed Wing Virus (DWV). Recent research highlights that miticide resistance among Varroa mites is spreading, making conventional chemical treatments increasingly ineffective and contributing to widespread honey bee colony collapses. There is a perpetual need for new treatment strategies that don't harm the bees themselves.[ars.usda+2]",
+          "sources": [
+            3
+          ]
+        },
+        {
+          "title": "Pesticides and Chemical Exposure",
+          "summary": "Both direct and sublethal exposure to pesticides remains highly controversial and complex to study, as these chemicals interact with other stressors (like mite and disease load) and can impair bee immunity, navigation, and reproductive health. Developing solutions here is slow due to the many stakeholders involved and the need to keep agriculture productive while minimizing non-target harm.[apimondia+2]",
+          "sources": [
+            4
+          ]
+        },
+        {
+          "title": "Poor Nutrition and Habitat Loss",
+          "summary": "Monoculture agriculture and the ongoing reduction of natural forage result in nutritional deficits for both managed and wild bees. Research is revealing the nuanced requirements for bee health, including diverse and complete diets, and some promising breakthroughs like engineered supplements, but environmental restoration remains a complex, large-scale challenge.[pmc.ncbi.nlm.nih+3]",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "title": "Climate Change and Environmental Stress",
+          "summary": "Researchers are seeing increasing impacts from climate change - such as shifting bloom periods, heat waves, droughts, and extreme weather - which disrupt bee life cycles, behavior, and pollinator-plant synchrony. Pollution, microplastics, and light pollution are also emerging as novel threats.[reading+2]",
+          "sources": [
+            6
+          ]
+        },
+        {
+          "title": "Genetic Diversity and Management Practices",
+          "summary": "Current bee breeding focuses narrowly on commercial traits, sometimes at the expense of genetic diversity and disease resistance. Management practices, especially in large-scale migratory beekeeping, can exacerbate stress and spread disease; research calls for advanced monitoring and improved beekeeper education.[pmc.ncbi.nlm.nih+1]",
+          "sources": [
+            7
+          ]
+        },
+        {
+          "title": "Coordinating Conservation for Wild and Managed Bees",
+          "summary": "Much research is concentrated on managed honey bees, but protecting the rich diversity of wild bee species, each with unique conservation needs and ecological functions, poses an expanding scientific, logistical, and policy challenge.[sciencedirect+1]",
+          "sources": [
+            8
+          ]
+        }
+      ],
+      "summary_rows": [
+        {
+          "challenge": "Varroa mites & viruses",
+          "details": "Mite resistance, virus spread, need for new controls [science+1]",
+          "sources": [
+            9
+          ]
+        },
+        {
+          "challenge": "Pesticide exposure",
+          "details": "Lethal and sublethal effects, regulation complexity [purdue+1]",
+          "sources": [
+            10
+          ]
+        },
+        {
+          "challenge": "Nutrition/Habitat loss",
+          "details": "Monocultures, lack of diverse pollen, engineered diets [frontiersin+1]",
+          "sources": [
+            1
+          ]
+        },
+        {
+          "challenge": "Climate/environment",
+          "details": "Weather extremes, phenology mismatch, new pollutants [reading+1]",
+          "sources": [
+            6
+          ]
+        },
+        {
+          "challenge": "Genetic diversity",
+          "details": "Narrow breeding, resistance loss, wild bee conservation [pmc.ncbi.nlm.nih+1]",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "challenge": "Apiary management",
+          "details": "Trans-national monitoring, best practices, education [pmc.ncbi.nlm.nih]",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "challenge": "Conservation scope",
+          "details": "Focus on honey bees vs. wild bees, policy integration [frontiersin+1]",
+          "sources": [
+            1
+          ]
+        }
+      ],
+      "limiting_factors": []
+    },
+    {
+      "slug": "bee-health-limiting-factors",
+      "question": "Which factors most limit progress in bee health research",
+      "summary": "Progress in bee health research is most limited by several intersecting factors, particularly the complexity of diseases and pests, lack of standardized diagnostic tools, insufficient research funding, and gaps in understanding how various stressors interact to affect bee health.[frontiersin+3] Combined, these limiting factors make sustained, interdisciplinary, and well-funded research essential for further progress in bee health science.[frontiersin+2]",
+      "summary_sources": [
+        1
+      ],
+      "sections": [],
+      "summary_rows": [],
+      "limiting_factors": [
+        {
+          "factor": "Complexity of Disease and Pest Dynamics",
+          "description": "Major pests like Varroa mites have developed resistance to chemical treatments, requiring constant development of new control strategies. The interactions between different pathogens, pests, and the bee immune system are not yet fully understood, hampering the creation of robust, long-term health interventions.[usda+3]",
+          "category": "key_factor",
+          "sources": [
+            11
+          ]
+        },
+        {
+          "factor": "Lack of Standardized Diagnostics and Monitoring",
+          "description": "There is a need for rapid, standardized diagnostic tools and coordinated disease surveillance. Current methods vary, making it difficult to gather comparable data across regions and over time.[nimss+1]",
+          "category": "key_factor",
+          "sources": [
+            12
+          ]
+        },
+        {
+          "factor": "Limited Funding and Research Infrastructure",
+          "description": "Sustained research requires strong federal support, both for research facilities and for transparent dissemination of findings.[honeybeehealthcoalition]",
+          "category": "key_factor",
+          "sources": [
+            13
+          ]
+        },
+        {
+          "factor": "Difficulty Modeling Complex Environmental Stressors",
+          "description": "Capturing how diet, pesticides, habitat quality, and climate collectively impact bees is methodologically challenging and requires interdisciplinary, long-term research.[pmc.ncbi.nlm.nih+2]",
+          "category": "key_factor",
+          "sources": [
+            5
+          ]
+        },
+        {
+          "factor": "Genetic Diversity and Management Gaps",
+          "description": "Selective breeding and certain beekeeping practices can reduce bees' natural disease resistance, but research on optimized breeding and management is underfunded and underdeveloped.[pmc.ncbi.nlm.nih+1]",
+          "category": "key_factor",
+          "sources": [
+            14
+          ]
+        },
+        {
+          "factor": "Communication and Global Coordination",
+          "description": "Progress is slowed when data and new findings are not widely or quickly shared between researchers, beekeepers, and policymakers across different regions and countries.[honeybeehealthcoalition]",
+          "category": "key_factor",
+          "sources": [
+            13
+          ]
+        },
+        {
+          "factor": "Subtle Effects of Nutrition and Pesticides",
+          "description": "Understanding subtle, chronic effects of nutrition deficits or sublethal pesticide exposure is slow, given bees' varied diets and varied agricultural uses.[sciencedirect+2]",
+          "category": "additional_barrier",
+          "sources": [
+            15
+          ]
+        },
+        {
+          "factor": "Wild Bee and Non-Apis Species Neglect",
+          "description": "Most health research focuses on managed honey bees, leaving many wild bee species and their unique vulnerabilities understudied.[sciencedirect+1]",
+          "category": "additional_barrier",
+          "sources": [
+            16
+          ]
+        }
+      ]
+    }
+  ]
+}
