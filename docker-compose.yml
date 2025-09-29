@@ -1,0 +1,25 @@
+﻿version: "3.9"
+services:
+  api:
+    build: .
+    container_name: apiary-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      APP_ENV: development
+      APP_DATABASE_URL: sqlite:////app/data/bee_research_insights.sqlite
+  agent:
+    build: .
+    container_name: apiary-agent
+    command: ["python", "-m", "agents.cli", "--loop"]
+    volumes:
+      - ./data:/app/data
+      - ./config:/app/config
+    environment:
+      APP_ENV: development
+      APP_DATABASE_URL: sqlite:////app/data/bee_research_insights.sqlite
+    depends_on:
+      - api

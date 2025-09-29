@@ -1,0 +1,8 @@
+﻿jobs:
+  - name: perplexity-markdown
+    type: markdown
+    agent: local-scout
+    schedule_minutes: 180
+    params:
+      path: perplexity.md
+      topic: bee-research

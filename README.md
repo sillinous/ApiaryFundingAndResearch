@@ -64,3 +64,36 @@ git push -u origin main
 If you prefer using HTTPS instead of SSH keys, substitute the remote URL with
 `https://github.com/<your-username>/<repo-name>.git`. After pushing, subsequent
 commits can be published with `git push`.
+
+
+## Application & Deployment
+
+### Local API
+1. Create a virtual environment and install requirements:
+   ```bash
+   python -m venv .venv
+   source .venv/bin/activate  # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+2. Launch the service:
+   ```bash
+   uvicorn app.main:app --reload
+   ```
+3. Navigate to `http://localhost:8000/docs` for interactive OpenAPI docs.
+
+### Docker Compose
+```bash
+docker compose up --build
+```
+This starts the API and the background agent container. Findings are written to `scout_*` tables and surfaced via `/api/v1/findings`.
+
+### Agentic Scouts
+- Configure feeds in `config/scout_feeds.yaml`.
+- Trigger a manual run:
+  ```bash
+  python -m agents.cli --run perplexity-markdown
+  ```
+- Continuously monitor (e.g., in production):
+  ```bash
+  python -m agents.cli --loop
+  ```
