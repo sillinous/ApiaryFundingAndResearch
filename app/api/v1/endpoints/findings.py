@@ -48,11 +48,11 @@ def update_finding(
 
     finding.status = payload.status
     if payload.notes:
-        existing_metadata = finding.metadata or {}
+        existing_metadata = finding.metadata_json or {}
         existing_notes = existing_metadata.get("notes", [])
         existing_notes.append(payload.notes)
         existing_metadata["notes"] = existing_notes
-        finding.metadata = existing_metadata
+        finding.metadata_json = existing_metadata
 
     db.add(finding)
     db.commit()

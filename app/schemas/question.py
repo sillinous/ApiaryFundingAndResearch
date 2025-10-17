@@ -95,13 +95,14 @@ class ScoutFinding(BaseModel):
     title: str
     summary: str
     source_url: str
-    metadata: dict[str, Any] | None = None
+    metadata: dict[str, Any] | None = Field(default=None, alias="metadata_json")
     status: str
     created_at: datetime
     updated_at: datetime
 
     class Config:
         from_attributes = True
+        populate_by_name = True
 
 
 class ScoutFindingStatusUpdate(BaseModel):

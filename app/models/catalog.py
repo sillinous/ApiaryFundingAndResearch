@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 from datetime import datetime
 
 from sqlalchemy import (
@@ -64,19 +66,19 @@ class Question(Base):
     question: Mapped[str] = mapped_column(Text, nullable=False)
     summary: Mapped[str] = mapped_column(Text, nullable=False)
 
-    sections: Mapped[list["ChallengeSection"]] = relationship(
+    sections: Mapped[list[ChallengeSection]] = relationship(
         back_populates="question", lazy="selectin", order_by="ChallengeSection.display_order"
     )
-    summary_rows: Mapped[list["ChallengeSummary"]] = relationship(
+    summary_rows: Mapped[list[ChallengeSummary]] = relationship(
         back_populates="question", lazy="selectin", order_by="ChallengeSummary.display_order"
     )
-    limiting_factors: Mapped[list["LimitingFactor"]] = relationship(
+    limiting_factors: Mapped[list[LimitingFactor]] = relationship(
         back_populates="question", lazy="selectin", order_by="LimitingFactor.display_order"
     )
     sources: Mapped[list[Source]] = relationship(
         back_populates="questions", secondary=question_sources, lazy="selectin"
     )
-    annotation: Mapped["QuestionAnnotation" | None] = relationship(
+    annotation: Mapped[QuestionAnnotation | None] = relationship(
         back_populates="question", uselist=False, lazy="selectin"
     )
 
@@ -183,7 +185,7 @@ class ScoutFinding(Base):
     title: Mapped[str] = mapped_column(String, nullable=False)
     summary: Mapped[str] = mapped_column(Text, nullable=False)
     source_url: Mapped[str] = mapped_column(String, nullable=False)
-    metadata: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    metadata_json: Mapped[dict | None] = mapped_column("metadata", JSON, nullable=True)
     status: Mapped[str] = mapped_column(String, default="pending", nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at: Mapped[datetime] = mapped_column(

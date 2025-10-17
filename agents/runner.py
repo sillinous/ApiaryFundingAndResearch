@@ -52,7 +52,7 @@ def run_job(job: ScoutJob) -> ScoutResult:
                     title=candidate.title,
                     summary=candidate.summary,
                     source_url=candidate.source_url,
-                    metadata=candidate.metadata,
+                    metadata_json=candidate.metadata,
                     status="pending",
                 )
                 session.add(record)
